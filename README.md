@@ -171,6 +171,21 @@ GitHub Pages: <https://realkai42.github.io/qwerty-learner/>
 
 ### 脚本执行
 
+Windows 用户可从项目根目录执行 `.\scripts\start.cmd` 启动开发服务。脚本会在依赖缺失时自动执行 `corepack yarn install`，然后打开 `http://127.0.0.1:5173/`。可添加 `-NoOpen` 跳过打开浏览器，或用 `-Port 3000` 指定端口。
+
+执行 `.\scripts\stop.cmd` 可关闭该项目在 5173 端口运行的 Vite 开发服务；可用 `-Port 3000` 指定其他端口。启动和关闭脚本会以一次性执行策略运行对应 PowerShell 脚本，无需更改系统配置。启动成功后脚本会记录服务 PID，关闭时优先按该 PID 精确停止；也可按端口识别本项目的 Vite 进程。
+
+也可直接运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1`，或在对应的 PowerShell 命令后追加 `-Port 3000`。
+
+### Windows 独立发布包
+
+开发者可从项目根目录执行 `.\scripts\package-windows.cmd`。脚本会生成生产构建，并输出包含 Node.js 运行时的独立 Windows 包：
+
+- 目录：`release\QwertyLearner-windows-x64`
+- 压缩包：`release\QwertyLearner-windows-x64.zip`
+
+发布目录中的 `start.cmd` 和 `stop.cmd` 可独立使用，不需要安装 Codex、Node.js、Yarn 或项目开发依赖。可通过 `-Port 5180` 更换端口，通过 `-NoOpen` 禁止自动打开浏览器。
+
 对于 Windows 用户，可以直接执行 [install.ps1](scripts/install.ps1) 脚本，来一键安装依赖并启动项目。
 
 1. 打开 powershell，定位到项目根目录中的`scripts`目录
